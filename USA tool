@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>USA Smart Tools - Free Online Tools</title>
+  <meta name="description" content="Free online calculators, converters, text tools and productivity tools for everyone.">
+  <meta name="keywords" content="free online tools, calculator, converter, USA tools, text tools">
+
+  <meta property="og:title" content="USA Smart Tools">
+  <meta property="og:description" content="Free online tools for everyday tasks.">
+  <meta property="og:type" content="website">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0b1f3a;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgba(0,0,0,.15);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: #4da3ff;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #63b3ff;
+    }
+
+    .hero {
+      background: linear-gradient(135deg,#0b1f3a,#123f70);
+      color: white;
+      padding: 75px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px,7vw,65px);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 18px;
+      opacity: .92;
+    }
+
+    .search-box {
+      max-width: 650px;
+      margin: 30px auto 0;
+      display: flex;
+      background: white;
+      border-radius: 50px;
+      padding: 6px;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 14px 20px;
+      font-size: 16px;
+      border-radius: 50px;
+    }
+
+    .search-box button {
+      border: none;
+      background: #1473e6;
+      color: white;
+      padding: 0 25px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 45px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #687386;
+    }
+
+    .ad-box {
+      min-height: 90px;
+      border: 2px dashed #cbd3df;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a94a6;
+      margin-bottom: 35px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 18px;
+    }
+
+    .tool-card {
+      background: white;
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 5px 25px rgba(22,38,70,.07);
+      transition: .25s;
+      cursor: pointer;
+      border: 1px solid #edf0f5;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(22,38,70,.12);
+    }
+
+    .icon {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .tool-card h3 {
+      margin-bottom: 7px;
+    }
+
+    .tool-card p {
+      color: #6d7788;
+      font-size: 14px;
+    }
+
+    .tool-section {
+      display: none;
+      background: white;
+      margin-top: 40px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.07);
+    }
+
+    .tool-section.active {
+      display: block;
+    }
+
+    .tool-section h2 {
+      margin-bottom: 20px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd3df;
+      border-radius: 10px;
+      margin: 7px 0 12px;
+      font-size: 16px;
+    }
+
+    textarea.input {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .btn {
+      background: #1473e6;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px 3px;
+    }
+
+    .btn:hover {
+      background: #0d5fc4;
+    }
+
+    .result {
+      background: #f1f6ff;
+      border-left: 4px solid #1473e6;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .article {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      border: 1px solid #edf0f5;
+    }
+
+    .article h3 {
+      margin-bottom: 10px;
+    }
+
+    .article p {
+      color: #697386;
+    }
+
+    .about {
+      background: #0b1f3a;
+      color: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-top: 40px;
+    }
+
+    footer {
+      background: #071426;
+      color: #b9c3d1;
+      text-align: center;
+      padding: 35px 20px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #75baff;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 30px;
+      color: #777;
+    }
+
+    @media(max-width:900px) {
+      .tools-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .articles {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+
+    @media(max-width:600px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 55px 15px;
+      }
+
+      .tool-section {
+        padding: 20px;
+      }
+
+      .about {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">USA<span>Smart</span>Tools</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#tools">Tools</a>
+      <a href="#articles">Articles</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <h1>Free Smart Tools</h1>
+  <p>
+    Simple, fast and free online tools for calculations,
+    conversions, text editing and everyday productivity.
+  </p>
+
+  <div class="search-box">
+    <input id="search" type="text" placeholder="Search a tool...">
+    <button onclick="searchTools()">Search</button>
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="ad-box">
+    Advertisement Space
+  </div>
+
+  <section id="tools">
+
+    <div class="section-title">
+      <h2>Popular Tools</h2>
+      <p>Choose a tool below</p>
+    </div>
+
+    <div class="tools-grid" id="toolGrid">
+
+      <div class="tool-card" data-name="calculator" onclick="openTool('calculator')">
+        <div class="icon">🧮</div>
+        <h3>Calculator</h3>
+        <p>Perform basic calculations quickly.</p>
+      </div>
+
+      <div class="tool-card" data-name="percentage calculator" onclick="openTool('percentage')">
+        <div class="icon">📊</div>
+        <h3>Percentage Calculator</h3>
+        <p>Calculate percentages easily.</p>
+      </div>
+
+      <div class="tool-card" data-name="age calculator" onclick="openTool('age')">
+        <div class="icon">🎂</div>
+        <h3>Age Calculator</h3>
+        <p>Calculate your age from your birth date.</p>
+      </div>
+
+      <div class="tool-card" data-name="word counter" onclick="openTool('words')">
+        <div class="icon">📝</div>
+        <h3>Word Counter</h3>
+        <p>Count words and characters.</p>
+      </div>
+
+      <div class="tool-card" data-name="case converter" onclick="openTool('case')">
+        <div class="icon">🔤</div>
+        <h3>Case Converter</h3>
+        <p>Convert text to upper or lowercase.</p>
+      </div>
+
+      <div class="tool-card" data-name="unit converter" onclick="openTool('unit')">
+        <div class="icon">📏</div>
+        <h3>Unit Converter</h3>
+        <p>Convert miles, kilometers and more.</p>
+      </div>
+
+      <div class="tool-card" data-name="temperature converter" onclick="openTool('temperature')">
+        <div class="icon">🌡️</div>
+        <h3>Temperature</h3>
+        <p>Convert Celsius and Fahrenheit.</p>
+      </div>
+
+      <div class="tool-card" data-name="bmi calculator" onclick="openTool('bmi')">
+        <div class="icon">⚖️</div>
+        <h3>BMI Calculator</h3>
+        <p>Calculate BMI using height and weight.</p>
+      </div>
+
+      <div class="tool-card" data-name="date calculator" onclick="openTool('date')">
+        <div class="icon">📅</div>
+        <h3>Date Difference</h3>
+        <p>Find the number of days between dates.</p>
+      </div>
+
+      <div class="tool-card" data-name="text cleaner" onclick="openTool('clean')">
+        <div class="icon">🧹</div>
+        <h3>Text Cleaner</h3>
+        <p>Remove extra spaces from text.</p>
+      </div>
+
+      <div class="tool-card" data-name="password generator" onclick="openTool('password')">
+        <div class="icon">🔐</div>
+        <h3>Password Generator</h3>
+        <p>Generate a random password locally.</p>
+      </div>
+
+      <div class="tool-card" data-name="character counter" onclick="openTool('characters')">
+        <div class="icon">🔢</div>
+        <h3>Character Counter</h3>
+        <p>Count characters in your text.</p>
+      </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+      No tools found.
+    </div>
+
+  </section>
+
+
+  <!-- CALCULATOR -->
+
+  <section class="tool-section" id="calculator">
+    <h2>🧮 Calculator</h2>
+
+    <input class="input" id="calcInput"
+      placeholder="Example: 25 * 4 + 10">
+
+    <button class="btn" onclick="calculate()">Calculate</button>
+
+    <div class="result" id="calcResult">
+      Result will appear here.
+    </div>
+  </section>
+
+
+  <!-- PERCENTAGE -->
+
+  <section class="tool-section" id="percentage">
+    <h2>📊 Percentage Calculator</h2>
+
+    <input class="input" id="percentA"
+      type="number" placeholder="Percentage">
+
+    <input class="input" id="percentB"
+      type="number" placeholder="Number">
+
+    <button class="btn" onclick="percentage()">Calculate</button>
+
+    <div class="result" id="percentResult"></div>
+  </section>
+
+
+  <!-- AGE -->
+
+  <section class="tool-section" id="age">
+    <h2>🎂 Age Calculator</h2>
+
+    <input class="input" id="birthDate" type="date">
+
+    <button class="btn" onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result" id="ageResult"></div>
+  </section>
+
+
+  <!-- WORD COUNTER -->
+
+  <section class="tool-section" id="words">
+    <h2>📝 Word Counter</h2>
+
+    <textarea class="input" id="wordText"
+      oninput="countWords()"
+      placeholder="Type or paste your text..."></textarea>
+
+    <div class="result" id="wordResult">
+      Words: 0 | Characters: 0
+    </div>
+  </section>
+
+
+  <!-- CASE -->
+
+  <section class="tool-section" id="case">
+    <h2>🔤 Case Converter</h2>
+
+    <textarea class="input" id="caseText"
+      placeholder="Enter text..."></textarea>
+
+    <button class="btn" onclick="upperCase()">UPPERCASE</button>
+    <button class="btn" onclick="lowerCase()">lowercase</button>
+    <button class="btn" onclick="titleCase()">Title Case</button>
+  </section>
+
+
+  <!-- UNIT -->
+
+  <section class="tool-section" id="unit">
+    <h2>📏 Miles ↔ Kilometers</h2>
+
+    <input class="input" id="miles"
+      type="number" placeholder="Miles">
+
+    <button class="btn" onclick="convertMiles()">Convert</button>
+
+    <div class="result" id="mileResult"></div>
+  </section>
+
+
+  <!-- TEMPERATURE -->
+
+  <section class="tool-section" id="temperature">
+    <h2>🌡️ Temperature Converter</h2>
+
+    <input class="input" id="temp"
+      type="number" placeholder="Temperature">
+
+    <button class="btn" onclick="cToF()">Celsius → Fahrenheit</button>
+    <button class="btn" onclick="fToC()">Fahrenheit → Celsius</button>
+
+    <div class="result" id="tempResult"></div>
+  </section>
+
+
+  <!-- BMI -->
+
+  <section class="tool-section" id="bmi">
+    <h2>⚖️ BMI Calculator</h2>
+
+    <input class="input" id="height"
+      type="number" placeholder="Height in cm">
+
+    <input class="input" id="weight"
+      type="number" placeholder="Weight in kg">
+
+    <button class="btn" onclick="bmiCalc()">Calculate BMI</button>
+
+    <div class="result" id="bmiResult"></div>
+  </section>
+
+
+  <!-- DATE -->
+
+  <section class="tool-section" id="date">
+    <h2>📅 Date Difference</h2>
+
+    <input class="input" id="date1" type="date">
+    <input class="input" id="date2" type="date">
+
+    <button class="btn" onclick="dateDifference()">Calculate</button>
+
+    <div class="result" id="dateResult"></div>
+  </section>
+
+
+  <!-- CLEAN TEXT -->
+
+  <section class="tool-section" id="clean">
+    <h2>🧹 Text Cleaner</h2>
+
+    <textarea class="input" id="cleanText"
+      placeholder="Enter text..."></textarea>
+
+    <button class="btn" onclick="cleanText()">Clean Text</button>
+
+    <textarea class="input" id="cleanResult"
+      readonly></textarea>
+  </section>
+
+
+  <!-- PASSWORD -->
+
+  <section class="tool-section" id="password">
+    <h2>🔐 Password Generator</h2>
+
+    <input class="input" id="passLength"
+      type="number" value="16" min="6" max="64">
+
+    <button class="btn" onclick="generatePassword()">
+      Generate Password
+    </button>
+
+    <input class="input" id="passwordResult"
+      readonly>
+  </section>
+
+
+  <!-- CHARACTER -->
+
+  <section class="tool-section" id="characters">
+    <h2>🔢 Character Counter</h2>
+
+    <textarea class="input"
+      id="charText"
+      oninput="characterCount()"
+      placeholder="Enter text..."></textarea>
+
+    <div class="result" id="charResult">
+      Characters: 0
+    </div>
+  </section>
+
+
+  <div class="ad-box">
+    Advertisement Space
+  </div>
+
+
+  <!-- ARTICLES -->
+
+  <section id="articles">
+
+    <div class="section-title">
+      <h2>Useful Guides</h2>
+      <p>Helpful information for everyday digital tasks.</p>
+    </div>
+
+    <div class="articles">
+
+      <article class="article">
+        <h3>How to Calculate Percentages</h3>
+        <p>
+          Learn how percentage calculations work with simple
+          examples and practical explanations.
+        </p>
+      </article>
+
+      <article class="article">
+        <h3>Miles vs Kilometers</h3>
+        <p>
+          Understand the difference between miles and kilometers
+          and convert between them quickly.
+        </p>
+      </article>
+
+      <article class="article">
+        <h3>Useful Online Productivity Tools</h3>
+        <p>
+          Discover simple tools that can make everyday
+          calculations and text tasks easier.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <section class="about" id="about">
+
+    <h2>About USA Smart Tools</h2>
+
+    <p>
+      USA Smart Tools is a free online tools platform designed
+      to make everyday digital tasks faster and easier.
+    </p>
+
+    <br>
+
+    <p>
+      Our goal is to provide simple, useful and easy-to-use
+      browser-based tools.
+    </p>
+
+  </section>
+
+</main>
+
+
+<footer>
+
+  <p>© 2026 USA Smart Tools. All rights reserved.</p>
+
+  <br>
+
+  <a href="#">Privacy Policy</a>
+  <a href="#">Terms</a>
+  <a href="#">Contact</a>
+
+</footer>
+
+
+<script>
+
+function openTool(id) {
+
+  document.querySelectorAll(".tool-section")
+    .forEach(x => x.classList.remove("active"));
+
+  const tool = document.getElementById(id);
+
+  if(tool) {
+    tool.classList.add("active");
+    tool.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  }
+}
+
+
+function calculate() {
+
+  const input =
+    document.getElementById("calcInput").value;
+
+  try {
+
+    if(!/^[0-9+\-*/().%\s]+$/.test(input)) {
+      throw new Error();
+    }
+
+    const result = Function(
+      '"use strict"; return (' + input + ')'
+    )();
+
+    document.getElementById("calcResult")
+      .textContent = "Result: " + result;
+
+  } catch {
+
+    document.getElementById("calcResult")
+      .textContent = "Please enter a valid calculation.";
+
+  }
+}
+
+
+function percentage() {
+
+  const a =
+    parseFloat(document.getElementById("percentA").value);
+
+  const b =
+    parseFloat(document.getElementById("percentB").value);
+
+  if(isNaN(a) || isNaN(b)) return;
+
+  const result = (a / 100) * b;
+
+  document.getElementById("percentResult")
+    .textContent =
+    a + "% of " + b + " = " + result;
+
+}
+
+
+function calculateAge() {
+
+  const value =
+    document.getElementById("birthDate").value;
+
+  if(!value) return;
+
+  const birth = new Date(value);
+  const today = new Date();
+
+  let age =
+    today.getFullYear() -
+    birth.getFullYear();
+
+  const month =
+    today.getMonth() -
+    birth.getMonth();
+
+  if(
+    month < 0 ||
+    (month === 0 &&
+     today.getDate() < birth.getDate())
+  ) {
+    age--;
+  }
+
+  document.getElementById("ageResult")
+    .textContent =
+    "Your age is approximately " +
+    age + " years.";
+
+}
+
+
+function countWords() {
+
+  const text =
+    document.getElementById("wordText").value;
+
+  const words =
+    text.trim()
+      ? text.trim().split(/\s+/).length
+      : 0;
+
+  const characters = text.length;
+
+  document.getElementById("wordResult")
+    .textContent =
+    "Words: " + words +
+    " | Characters: " + characters;
+
+}
+
+
+function upperCase() {
+
+  document.getElementById("caseText").value =
+    document.getElementById("caseText")
+    .value.toUpperCase();
+
+}
+
+
+function lowerCase() {
+
+  document.getElementById("caseText").value =
+    document.getElementById("caseText")
+    .value.toLowerCase();
+
+}
+
+
+function titleCase() {
+
+  document.getElementById("caseText").value =
+    document.getElementById("caseText")
+    .value
+    .toLowerCase()
+    .replace(/\b\w/g,
+      c => c.toUpperCase());
+
+}
+
+
+function convertMiles() {
+
+  const miles =
+    parseFloat(document.getElementById("miles").value);
+
+  if(isNaN(miles)) return;
+
+  const km = miles * 1.609344;
+
+  document.getElementById("mileResult")
+    .textContent =
+    miles + " miles = " +
+    km.toFixed(4) + " kilometers";
+
+}
+
+
+function cToF() {
+
+  const c =
+    parseFloat(document.getElementById("temp").value);
+
+  if(isNaN(c)) return;
+
+  const f =
+    (c * 9/5) + 32;
+
+  document.getElementById("tempResult")
+    .textContent =
+    f.toFixed(2) + " °F";
+
+}
+
+
+function fToC() {
+
+  const f =
+    parseFloat(document.getElementById("temp").value);
+
+  if(isNaN(f)) return;
+
+  const c =
+    (f - 32) * 5/9;
+
+  document.getElementById("tempResult")
+    .textContent =
+    c.toFixed(2) + " °C";
+
+}
+
+
+function bmiCalc() {
+
+  const height =
+    parseFloat(document.getElementById("height").value);
+
+  const weight =
+    parseFloat(document.getElementById("weight").value);
+
+  if(
+    isNaN(height) ||
+    isNaN(weight) ||
+    height <= 0 ||
+    weight <= 0
+  ) return;
+
+  const meters = height / 100;
+
+  const bmi =
+    weight / (meters * meters);
+
+  document.getElementById("bmiResult")
+    .textContent =
+    "BMI: " + bmi.toFixed(1);
+
+}
+
+
+function dateDifference() {
+
+  const d1 =
+    new Date(document.getElementById("date1").value);
+
+  const d2 =
+    new Date(document.getElementById("date2").value);
+
+  if(
+    isNaN(d1.getTime()) ||
+    isNaN(d2.getTime())
+  ) return;
+
+  const difference =
+    Math.abs(d2 - d1);
+
+  const days =
+    Math.round(
+      difference /
+      (1000 * 60 * 60 * 24)
+    );
+
+  document.getElementById("dateResult")
+    .textContent =
+    days + " days difference";
+
+}
+
+
+function cleanText() {
+
+  const text =
+    document.getElementById("cleanText").value;
+
+  document.getElementById("cleanResult").value =
+    text.replace(/\s+/g," ").trim();
+
+}
+
+
+function generatePassword() {
+
+  const length =
+    parseInt(
+      document.getElementById("passLength").value
+    );
+
+  const chars =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+    "abcdefghijklmnopqrstuvwxyz" +
+    "0123456789" +
+    "!@#$%^&*";
+
+  let password = "";
+
+  for(let i=0;i<length;i++) {
+
+    password +=
+      chars.charAt(
+        Math.floor(
+          Math.random() * chars.length
+        )
+      );
+
+  }
+
+  document.getElementById("passwordResult")
+    .value = password;
+
+}
+
+
+function characterCount() {
+
+  const text =
+    document.getElementById("charText").value;
+
+  document.getElementById("charResult")
+    .textContent =
+    "Characters: " + text.length;
+
+}
+
+
+function searchTools() {
+
+  const query =
+    document.getElementById("search")
+    .value
+    .toLowerCase()
+    .trim();
+
+  const cards =
+    document.querySelectorAll(".tool-card");
+
+  let found = false;
+
+  cards.forEach(card => {
+
+    const name =
+      card.dataset.name;
+
+    if(name.includes(query)) {
+
+      card.style.display = "block";
+      found = true;
+
+    } else {
+
+      card.style.display = "none";
+
+    }
+
+  });
+
+  document.getElementById("noResults")
+    .style.display =
+    found ? "none" : "block";
+
+  document.getElementById("tools")
+    .scrollIntoView({
+      behavior:"smooth"
+    });
+
+}
+
+
+document
+  .getElementById("search")
+  .addEventListener(
+    "keypress",
+    function(e) {
+
+      if(e.key === "Enter") {
+        searchTools();
+      }
+
+    }
+  );
+
+</script>
+
+</body>
+</html>
